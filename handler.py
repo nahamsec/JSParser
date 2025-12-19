@@ -1,14 +1,12 @@
-from __future__ import print_function
 import tornado.ioloop, tornado.web, tornado.autoreload
 from tornado.escape import json_encode, json_decode
 
-import safeurl, types, sys, re, mimetypes, glob, jsbeautifier, urlparse, pycurl
-import calendar, time, datetime
+import safeurl, sys, re, jsbeautifier, pycurl
+import datetime
 
-from netaddr import *
 from collections import defaultdict
-from bs4 import BeautifulSoup
-from cgi import escape
+from html import escape
+from urllib.parse import urlparse
 
 #------------------------------------------------------------
 # Base / Status Code Handlers
@@ -117,7 +115,7 @@ class ViewParseAjaxHandler(BaseHandler):
         return output
         
     def beautifyJS(self, content):
-        return jsbeautifier.beautify(content)
+        return jsbeautifier.beautify(content.decode("utf8"))
 
     def isLongLine(self, line):
         if len(line)>1000:

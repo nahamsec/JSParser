@@ -7,25 +7,17 @@
 """
 
 from __future__ import unicode_literals
-from __future__ import print_function
 
 from numbers import Number
 from socket import gethostbyname_ex
 
+import io
+import ipaddress
 import re
-import netaddr
 import pycurl
-import StringIO
 
-# Python 2.7/3 urlparse
-try:
-    # Python 2.7
-    from urlparse import urlparse
-    from urllib import quote
-except:
-    # Python 3
-    from urllib.parse import urlparse
-    from urllib.parse import quote
+from urllib.parse import urlparse
+from urllib.parse import quote
 
 
 class InvalidOptionException(Exception):
@@ -595,7 +587,7 @@ class Url(object):
 
         :rtype: bool
         """
-        return netaddr.IPAddress(ip) in netaddr.IPNetwork(cidr)
+        return ipaddress.ip_address(ip) in ipaddress.ip_network(cidr)
 
 
 class SafeURL(object):
@@ -707,7 +699,7 @@ class SafeURL(object):
                 self._handle.setopt(pycurl.URL, url["cleanUrl"])
 
             # Execute the cURL request
-            response = StringIO.StringIO()
+            response = io.BytesIO()
             self._handle.setopt(pycurl.WRITEFUNCTION, response.write)
             self._handle.perform()
 

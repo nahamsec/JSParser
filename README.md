@@ -1,6 +1,8 @@
 # JSParser
 
-A python 2.7 script using Tornado and JSBeautifier to parse relative URLs from JavaScript files. Useful for easily discovering AJAX requests when performing security research or bug bounty hunting.
+A python script using Tornado and JSBeautifier to parse relative URLs from JavaScript files. Useful for easily discovering AJAX requests when performing security research or bug bounty hunting.
+
+This is a fork of [JSParser](https://github.com/nahamsec/JSParser) that supports Python 3.
 
 # Dependencies
 
@@ -11,7 +13,7 @@ A python 2.7 script using Tornado and JSBeautifier to parse relative URLs from J
 # Installing
 
 ```
-$ python setup.py install
+$ pip install .
 ```
 
 # Running
@@ -20,6 +22,11 @@ Run `handler.py` and then visit http://localhost:8008.
 
 ```
 $ python handler.py
+```
+
+With uv, you can directly run:
+```
+$ uv run handler.py
 ```
 
 # Authors

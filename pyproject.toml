@@ -1,0 +1,11 @@
+[project]
+name = "jsparser3"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "jsbeautifier>=1.15.4",
+    "pycurl>=7.45.7",
+    "tornado>=6.5.4",
+]
